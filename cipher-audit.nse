@@ -57,14 +57,14 @@ categories = {"discovery", "intrusive"}
 portrule = shortport.ssl
 
 ---
--- @usage nmap -Pn -sT -p443 --script /absolute/path/cypher-audit.nse <host>
--- @args cypher-audit.mode full (default) or groups. Full mode makes many TLS connections.
--- @args cypher-audit.groups Comma-separated list or NSE array of catalogue names.
+-- @usage nmap -Pn -sT -p443 --script /absolute/path/cipher-audit.nse <host>
+-- @args cipher-audit.mode full (default) or groups. Full mode makes many TLS connections.
+-- @args cipher-audit.groups Comma-separated list or NSE array of catalogue names.
 -- Default: X25519, X448, secp256r1, secp384r1, secp521r1, ffdhe2048,
 -- ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192 and the pure/hybrid ML-KEM
 -- groups with IANA IDs 512..514 and 4585..4591.
--- @args cypher-audit.versions TLSv1.2,TLSv1.3 (default both).
--- @args cypher-audit.timeout Group/legacy probe timeout in milliseconds (default 3000).
+-- @args cipher-audit.versions TLSv1.2,TLSv1.3 (default both).
+-- @args cipher-audit.timeout Group/legacy probe timeout in milliseconds (default 3000).
 -- Installed suite engines use their own Nmap timeouts; use --script-timeout
 -- to bound the complete audit.
 -- @args tls.servername SNI name; defaults to the target hostname.
@@ -266,7 +266,9 @@ end
 
 -- Prefer the current argument prefix; accept existing scan profiles too.
 local function audit_arg(name)
-  local value=stdnse.get_script_args("cypher-audit."..name)
+  local value=stdnse.get_script_args("cipher-audit."..name)
+  if value~=nil then return value end
+  value=stdnse.get_script_args("cypher-audit."..name)
   if value~=nil then return value end
   return stdnse.get_script_args("cypher-list."..name)
 end
